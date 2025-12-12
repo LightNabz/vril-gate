@@ -1,9 +1,12 @@
 'use client';
 
+
 import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+
+import VideoBackground from '../../components/VideoBackground';
 
 function ResultContent() {
   const params = useSearchParams();
@@ -15,8 +18,11 @@ function ResultContent() {
   }, [params]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black to-gray-900 text-white p-6">
-      <div className="fixed inset-0 z-0 overflow-hidden flex items-center justify-center pointer-events-none opacity-35">
+
+    <div className="min-h-screen flex flex-col items-center justify-center text-white p-6 relative">
+      <VideoBackground />
+
+      <div className="fixed inset-0 z-10 overflow-hidden flex items-center justify-center pointer-events-none opacity-35">
         <Image
           src="/blacksun.png"
           alt="Spinning Black Sun"
@@ -26,11 +32,13 @@ function ResultContent() {
           priority
         />
       </div>
-      <h1 className="text-4xl font-extrabold mb-6">
+
+      <h1 className="text-4xl font-extrabold mb-6 relative z-20">
         {worthy === null ? 'Judging...' : worthy ? 'ACCESS GRANTED' : 'REJECTED'}
       </h1>
 
-      <div className="text-center max-w-xl">
+
+      <div className="text-center max-w-xl relative z-20">
         {worthy === null ? (
           <p className="text-gray-400">Peering into your soul...</p>
         ) : worthy ? (
@@ -38,7 +46,7 @@ function ResultContent() {
             <p className="text-green-400 text-lg mb-4">
               Your face radiates with ancient Aryan Agarthan essence. The gate opens for you...
             </p>
-            <p className="italic">&quot;Vril has accepted you, billions must drink raw milk.&quot;</p>
+            <p className="italic">&quot;Yakub has accepted you, billions must drink raw milk.&quot;</p>
             <div className="mt-6">
               <Image
                 src="/nordic-alien.png"
@@ -53,9 +61,9 @@ function ResultContent() {
         ) : (
           <>
             <p className="text-red-400 text-lg mb-4">
-              You lack the divine Aryan symmetry required to enter. The Vril reject you.
+              You lack the divine Aryan symmetry required to enter. Yakub reject you.
             </p>
-            <p className="italic">&quot;Agartha ain&apos;t ur place bud, go back to Thugland.&quot;</p>
+            <p className="italic">&quot;Go away from Agartha, juice.&quot;</p>
             <div className="mt-6">
               <Image
                 src="/yakub.png"
@@ -70,8 +78,9 @@ function ResultContent() {
         )}
       </div>
 
-      <Link href="/scan">
-        <button className="mt-8 bg-purple-700 hover:bg-purple-800 px-5 py-3 rounded-xl text-white font-semibold shadow-lg transition-all">
+      <Link href="/upload">
+
+        <button className="mt-8 bg-purple-700 hover:bg-purple-800 px-5 py-3 rounded-xl text-white font-semibold shadow-lg transition-all relative z-20">
           Retry Judgment
         </button>
       </Link>
